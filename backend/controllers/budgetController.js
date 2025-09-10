@@ -27,7 +27,6 @@ const createBudget = async (req, res) => {
     const newBudget = new budgetModel({ name, amount, userId });
     await newBudget.save();
 
-    req.io.emit("budgetUpdated");
 
     return res.status(201).send({
       status: 1,
@@ -60,7 +59,7 @@ const updateBudget = async (req, res) => {
     budget.amount = amount;
     await budget.save();
 
-    req.io.emit("budgetUpdated");
+
     res.status(200).json({ status: 1, message: "Budget updated successfully", data: budget });
   } catch (error) {
     res.status(500).json({ status: 0, message: "Error updating budget", error: error.message });
@@ -81,7 +80,6 @@ const deleteBudget = async (req, res) => {
 
     await budgetModel.deleteOne({ _id: budgetId });
 
-    req.io.emit("budgetUpdated");
     res.status(200).json({ status: 1, message: "Budget deleted successfully" });
   } catch (error) {
     res.status(500).json({ status: 0, message: "Error deleting budget", error: error.message });

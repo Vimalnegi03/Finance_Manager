@@ -41,3 +41,4 @@ showSuccessToast("Transaction deleted successfully");
 };
 
 export default TransactionItem;
+

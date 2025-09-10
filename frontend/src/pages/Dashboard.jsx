@@ -1,16 +1,11 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { io } from "socket.io-client";
 import AddBudgetForm from "../components/other/AddBudgetform";
 import AddTransactionForm from "../components/other/AddTransactionForm";
 import TransactionTable from "../components/other/TransactionTable";
 import BudgetItem from "../components/other/BudgetItem";
 import money from "../assets/money.png"
 
-const socket = io("http://localhost:8000", {
-  withCredentials: true,
-  transports: ["websocket", "polling"],
-});
 
 const Dashboard = () => {
   const [transactions, setTransactions] = useState([]);
@@ -37,14 +32,6 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchData();
-
-    socket.on("budgetUpdated", fetchData);
-    socket.on("transactionUpdated", fetchData);
-
-    return () => {
-      socket.off("budgetUpdated", fetchData);
-      socket.off("transactionUpdated", fetchData);
-    };
   }, []);
 
   // Handles new transaction added from the form

@@ -21,3 +21,4 @@ budgetSchema.index({ name: 1, userId: 1 }, { unique: true });
 const budgetModel = mongoose.model("budget", budgetSchema);
 
 module.exports = budgetModel;
+

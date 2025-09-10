@@ -95,3 +95,4 @@ const AddBudgetForm = ({ handleBudgetCreated }) => {
 };
 
 export default AddBudgetForm;
+

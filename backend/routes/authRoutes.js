@@ -8,3 +8,4 @@ authRouter.post("/login", loginUser);
 authRouter.post("/logout", logoutUser);
 
 module.exports = authRouter;
+

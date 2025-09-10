@@ -37,7 +37,6 @@ const createTransaction = async (req, res) => {
     });
 
     await transaction.save();
-    req.io.emit("transactionUpdated");
 
     res.status(201).json({ status: 1, message: "New transaction created", data: transaction });
   } catch (e) {
@@ -66,7 +65,6 @@ const updateTransaction = async (req, res) => {
     transaction.type = type;
 
     await transaction.save();
-    req.io.emit("transactionUpdated");
 
     res.status(200).json({ status: 1, message: "Transaction updated successfully", data: transaction });
   } catch (e) {
@@ -86,7 +84,6 @@ const deleteTransaction = async (req, res) => {
     }
 
     await transactionModel.deleteOne({ _id: transactionID });
-    req.io.emit("transactionUpdated");
 
     res.status(200).json({ status: 1, message: "Transaction deleted successfully" });
   } catch (e) {

@@ -31,3 +31,4 @@ const TransactionTable = ({ transactions ,setEditingTransaction }) => {
 };
 
 export default TransactionTable;
+

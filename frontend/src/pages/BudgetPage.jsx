@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { io } from "socket.io-client";
 import axios from "axios";
 import BudgetItem from "../components/other/BudgetItem";
 import AddExpenseForm from "../components/other/AddTransactionForm";
 import TransactionTable from "../components/other/TransactionTable";
 import Overview from "../components/other/Overview";
 
-const socket = io("http://localhost:8000", {
-  withCredentials: true,
-  transports: ["websocket", "polling"],
-});
+
 
 const BudgetPage = () => {
   const { _id } = useParams();
@@ -41,14 +37,6 @@ const BudgetPage = () => {
 
   useEffect(() => {
     fetchData();
-
-    socket.on("budgetUpdated", fetchData);
-    socket.on("transactionUpdated", fetchData);
-
-    return () => {
-      socket.off("budgetUpdated", fetchData);
-      socket.off("transactionUpdated", fetchData);
-    };
   }, []);
 
     // Handles new transaction added from the form

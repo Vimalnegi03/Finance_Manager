@@ -15,6 +15,7 @@ Budget Page
 ![Screenshot 2025-03-10 132547](https://github.com/user-attachments/assets/12ccd598-4616-4bbf-b4ff-d7370f926218)
 
 ## Frontend Features
+
   - Dashboard
     - Includes a Budget Form for adding new budgets.
     - Displays all created budgets with spending progress.
